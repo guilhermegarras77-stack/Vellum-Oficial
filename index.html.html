@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vellum Limpeza 24 horas - Residencial, Comercial e Pós-Obra em Brasília DF</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#5CE1DD',
+                            DEFAULT: '#00CEC8',
+                            dark: '#0f172a',
+                            accent: '#10b981',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Fundo do Hero responsivo */
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(0, 206, 200, 0.6)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll; /* Scroll é melhor para performance em mobile do que fixed */
+        }
+
+        @media (min-width: 768px) {
+            .hero-bg { background-attachment: fixed; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #00CEC8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00A6A1; }
+        
+        /* Esconde barra de rolagem mas permite o scroll no carrossel de depoimentos no mobile */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Topbar Mobile & Desktop -->
+    <div class="bg-brand-dark text-gray-300 text-xs py-2 px-4 w-full z-50 relative">
+        <div class="max-w-7xl mx-auto flex flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-3">
+                <span class="hidden sm:inline flex items-center gap-1"><i class="fa-solid fa-clock text-brand"></i> 24 horas!</span>
+                <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20tirar%20uma%20dúvida." target="_blank" class="hover:text-white transition flex items-center gap-1 font-bold text-sm">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i> <span class="hidden min-[360px]:inline">(61) 9157-8359</span>
+                </a>
+            </div>
+            <div class="flex items-center space-x-4 text-base">
+                <a href="https://wa.me/556191578359?text=Olá!%20Vim%20pelo%20site." target="_blank" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/556191578359?text=Olá!%20Vim%20pelo%20site." target="_blank" class="hover:text-brand transition"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-xl md:text-2xl font-bold text-brand-dark flex items-center gap-2">
+                        Vellum Limpeza
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#" onclick="navigateTo('home')" class="text-gray-600 hover:text-brand font-medium transition">Home</a>
+                    <a href="#" onclick="navigateTo('sobre')" class="text-gray-600 hover:text-brand font-medium transition">Sobre</a>
+                    <a href="#" onclick="navigateTo('home', 'servicos')" class="text-gray-600 hover:text-brand font-medium transition">Serviços</a>
+                    <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20agora." target="_blank" class="bg-brand text-white px-6 py-2.5 rounded-full font-bold hover:bg-brand-light transition shadow-md">
+                        Orçamento Agora
+                    </a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-brand focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#" onclick="navigateTo('home'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 border-b border-gray-50">Home</a>
+                <a href="#" onclick="navigateTo('sobre'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 border-b border-gray-50">Sobre</a>
+                <a href="#" onclick="navigateTo('home', 'servicos'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50">Serviços</a>
+                <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20agora." target="_blank" class="mt-4 block text-center bg-brand text-white px-5 py-4 rounded-md font-bold shadow-md">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Chamar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- VIEWS CONTAINER -->
+    <div id="app-views">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home" class="block">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg flex items-center min-h-[auto] md:min-h-[80vh] py-12 md:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex flex-col items-center gap-10 lg:gap-12 text-center">
+                
+                <!-- Text Content -->
+                <div class="w-full max-w-4xl z-10 flex flex-col items-center">
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-brand/20 text-white backdrop-blur-md border border-brand/50 text-xs md:text-sm font-bold tracking-wider mb-6 uppercase">
+                        Atendimento 24 Horas em Goiânia e DF
+                    </span>
+                    <h1 class="text-2xl min-[400px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 md:mb-6">
+                        Vellum Limpeza: <br class="block sm:hidden">
+                        <span class="whitespace-nowrap">Serviços <span class="text-white">Especializados</span></span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-white mb-8 max-w-2xl mx-auto">
+                        Residencial, Comercial, Eventos, Pós-Obra e Emergência. Equipe preparada para atender você com excelência.
+                    </p>
+                    <div class="flex flex-col w-full sm:w-auto sm:flex-row gap-4 justify-center">
+                        <!-- Redirecionando para o WhatsApp com novo número e mensagem editada -->
+                        <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20falar%20com%20a%20equipe%20para%20solicitar%20um%20orçamento." target="_blank" class="w-full sm:w-auto bg-brand text-white px-8 py-4 rounded-full font-bold hover:bg-brand-light transition shadow-lg flex items-center justify-center gap-2 text-lg">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-8 md:py-12 bg-white relative z-10 lg:-mt-8 mx-0 lg:mx-auto max-w-7xl rounded-none lg:rounded-xl shadow-none lg:shadow-xl border-b lg:border-none border-gray-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-6 md:px-10">
+            <div class="text-center group p-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-brand/10 text-brand rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 group-hover:bg-brand group-hover:text-brand-dark transition-colors">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-brand-dark mb-1">Residencial e Corporativo</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Serviço completo em seu domicílio ou empresa.</p>
+            </div>
+            <div class="text-center group p-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-brand/10 text-brand rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 group-hover:bg-brand group-hover:text-brand-dark transition-colors">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-brand-dark mb-1">Alta Qualidade</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Produtos eficientes e biodegradáveis.</p>
+            </div>
+            <div class="text-center group p-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-brand/10 text-brand rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 group-hover:bg-brand group-hover:text-brand-dark transition-colors">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-brand-dark mb-1">Profissionais</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Equipe capacitada para revitalizar ambientes.</p>
+            </div>
+            <div class="text-center group p-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-brand/10 text-brand rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 group-hover:bg-brand group-hover:text-brand-dark transition-colors">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-brand-dark mb-1">Plantão 24 Horas</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Atendimento emergencial na região.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resumo Sobre Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 relative w-full">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand/20 rounded-full blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=800&auto=format&fit=crop" alt="Equipe Vellum Limpeza" class="relative rounded-2xl shadow-xl object-cover w-full h-[300px] md:h-[400px]">
+                </div>
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-brand text-sm font-bold tracking-widest uppercase mb-2">A Empresa</h2>
+                    <h3 class="text-2xl md:text-4xl font-bold text-brand-dark mb-6">Prontos para atender você 24 horas em Goiânia e DF!</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-sm md:text-base">
+                        Nossa empresa está equipada para atender todas as suas necessidades de limpeza, seja residencial ou comercial, com atendimento emergencial quando você precisar. Oferecemos uma gama completa de serviços com equipe especializada e produtos de alta qualidade.
+                    </p>
+                    <a href="#" onclick="navigateTo('sobre')" class="inline-flex items-center justify-center gap-2 bg-brand text-white px-8 py-4 rounded-full font-bold hover:bg-brand-light transition shadow-lg w-full sm:w-auto">
+                        Conheça nossa história <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Mobile Optimized -->
+    <section id="servicos" class="py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-brand text-xs md:text-sm font-bold tracking-widest uppercase mb-2">Áreas de Atendimento</h2>
+                <h3 class="text-2xl md:text-4xl font-bold text-brand-dark">Atendemos Goiânia, Brasília e Região</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
+                <!-- Card 1: Goiânia -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col group">
+                    <div class="overflow-hidden h-40 md:h-48 relative">
+                        <img src="https://images.unsplash.com/photo-1590050859349-37330ce1dcab?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=600&auto=format&fit=crop'" alt="Limpeza Goiânia" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-5 md:p-6 flex-grow flex flex-col">
+                        <span class="text-xs text-brand font-bold uppercase mb-1 md:mb-2 block">Cobertura Completa</span>
+                        <h4 class="text-lg md:text-xl font-bold text-brand-dark mb-2">Goiânia - GO</h4>
+                        <p class="text-gray-500 text-sm mb-4 md:mb-6 flex-grow">Atendimento em toda a capital goiana para serviços residenciais, comerciais e pós-obra.</p>
+                        <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Goiânia." target="_blank" class="w-full text-center bg-gray-100 text-brand-dark font-bold py-3 rounded-lg hover:bg-brand hover:text-brand-dark transition">Solicitar Orçamento</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Brasília e Entorno -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col group">
+                    <div class="overflow-hidden h-40 md:h-48">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=600&auto=format&fit=crop" alt="Limpeza Brasília e Entorno" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-5 md:p-6 flex-grow flex flex-col">
+                        <span class="text-xs text-brand font-bold uppercase mb-1 block">Cobertura Completa</span>
+                        <h4 class="text-lg md:text-xl font-bold text-brand-dark mb-2">Brasília e Entorno</h4>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow">Equipe preparada para atender todo o Distrito Federal e cidades do entorno com rapidez.</p>
+                        <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20o%20DF%20e%20Entorno." target="_blank" class="w-full text-center bg-gray-100 text-brand-dark font-bold py-3 rounded-lg hover:bg-brand hover:text-brand-dark transition">Solicitar Orçamento</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                 <a href="https://wa.me/556191578359?text=Olá!%20Vi%20que%20atendem%20Goiânia%20e%20DF,%20gostaria%20de%20um%20orçamento." target="_blank" class="inline-flex items-center justify-center gap-2 bg-brand text-white px-8 py-4 rounded-full font-bold hover:bg-brand-light transition shadow-lg w-full sm:w-auto">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Atendemos Goiânia e DF! Fale Conosco
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Services List -->
+    <section class="py-16 md:py-20 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-brand text-xs md:text-sm font-bold tracking-widest uppercase mb-2">Soluções Completas</h2>
+                <h3 class="text-2xl md:text-4xl font-bold text-brand-dark">Conheça Nossas Especialidades</h3>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto text-sm md:text-base">Serviços pensados para atender todos os detalhes do seu ambiente com máximo profissionalismo e eficiência.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Especialidade 1 -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white text-brand rounded-xl shadow-sm flex items-center justify-center text-2xl mb-6 group-hover:bg-brand group-hover:text-brand-dark transition-colors duration-300">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-brand-dark mb-3">Limpeza Geral de Residências</h4>
+                    <p class="text-gray-600 text-sm">Limpeza de todos os cômodos, janelas, vidros e organização detalhada.</p>
+                </div>
+
+                <!-- Especialidade 2 -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white text-brand rounded-xl shadow-sm flex items-center justify-center text-2xl mb-6 group-hover:bg-brand group-hover:text-brand-dark transition-colors duration-300">
+                        <i class="fa-solid fa-trowel-bricks"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-brand-dark mb-3">Limpeza Pós-Obra</h4>
+                    <p class="text-gray-600 text-sm">Remoção de resíduos pesados e sujeira após reformas ou construções.</p>
+                </div>
+
+                <!-- Especialidade 5 -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white text-brand rounded-xl shadow-sm flex items-center justify-center text-2xl mb-6 group-hover:bg-brand group-hover:text-brand-dark transition-colors duration-300">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-brand-dark mb-3">Vidros e Fachadas</h4>
+                    <p class="text-gray-600 text-sm">Acabamento brilhante e sem marcas para janelas, sacadas e áreas externas.</p>
+                </div>
+
+                <!-- Especialidade 6 -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white text-brand rounded-xl shadow-sm flex items-center justify-center text-2xl mb-6 group-hover:bg-brand group-hover:text-brand-dark transition-colors duration-300">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-brand-dark mb-3">Tratamento de Pisos</h4>
+                    <p class="text-gray-600 text-sm">Tratamento para diversos pisos: madeira, mármore, granito e porcelanato.</p>
+                </div>
+
+                <!-- Especialidade 8 -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white text-brand rounded-xl shadow-sm flex items-center justify-center text-2xl mb-6 group-hover:bg-brand group-hover:text-brand-dark transition-colors duration-300">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-brand-dark mb-3">Limpeza de Eventos</h4>
+                    <p class="text-gray-600 text-sm">Cuidamos da limpeza completa antes, durante e após a sua ocasião especial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        </div> <!-- /END HOME VIEW -->
+
+        <!-- ================= SOBRE VIEW ================= -->
+        <div id="view-sobre" class="hidden">
+            <!-- Hero Sobre -->
+            <section class="bg-brand-dark py-16 md:py-24 text-center px-4">
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">Sobre a <span class="text-brand">Vellum Limpeza</span></h1>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg">Conheça nossa história, nossos valores e por que somos a escolha número um em limpeza profissional em Goiânia e DF.</p>
+            </section>
+
+            <!-- Content -->
+            <section class="py-16 md:py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row gap-12 items-center">
+                        <div class="lg:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=800&auto=format&fit=crop" alt="Equipe Vellum" class="rounded-2xl shadow-xl w-full">
+                        </div>
+                        <div class="lg:w-1/2">
+                            <h2 class="text-brand font-bold uppercase tracking-widest text-sm mb-2">Nossa Trajetória</h2>
+                            <h3 class="text-3xl font-bold text-brand-dark mb-6">Excelência e Cuidado em Cada Detalhe</h3>
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                A Vellum Limpeza nasceu com a missão de transformar ambientes e levar mais saúde, conforto e bem-estar para famílias e empresas em Goiânia e no Distrito Federal. Entendemos que a limpeza vai muito além da estética; trata-se de qualidade de vida.
+                            </p>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Com uma equipe altamente treinada, produtos biodegradáveis de última geração e equipamentos especializados, atuamos de forma rápida e eficiente. Seja em uma limpeza pós-obra complexa, na limpeza detalhada de um escritório ou em um atendimento emergencial 24 horas, nosso compromisso é com a sua total satisfação.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 hover:border-brand/30 transition shadow-sm flex flex-col h-full">
+                                    <i class="fa-solid fa-bullseye text-3xl text-brand mb-4"></i>
+                                    <h4 class="font-bold text-brand-dark mb-2">Nossa Missão</h4>
+                                    <p class="text-sm text-gray-500">Fornecer serviços de limpeza com excelência, revitalizando ambientes e superando expectativas.</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 hover:border-brand/30 transition shadow-sm flex flex-col h-full">
+                                    <i class="fa-solid fa-eye text-3xl text-brand mb-4"></i>
+                                    <h4 class="font-bold text-brand-dark mb-2">Nossa Visão</h4>
+                                    <p class="text-sm text-gray-500">Ser a empresa referência em limpeza profissional e pós-obra em Goiânia e em todo o Distrito Federal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-16 bg-gray-50 border-t border-gray-200">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6">Pronto para transformar seu ambiente?</h3>
+                    <a href="https://wa.me/556191578359?text=Olá!%20Gostaria%20de%20falar%20com%20um%20especialista." target="_blank" class="inline-flex items-center justify-center gap-2 bg-brand text-white px-8 py-4 rounded-full font-bold hover:bg-brand-light transition shadow-lg text-lg">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Fale com um Especialista
+                    </a>
+                </div>
+            </section>
+        </div> <!-- /END SOBRE VIEW -->
+
+    </div> <!-- /END VIEWS CONTAINER -->
+
+    <!-- Footer & Contact Form to WhatsApp -->
+    <footer id="contato" class="bg-brand-dark text-white pt-16 pb-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-10">
+                
+                <!-- Contact Info -->
+                <div class="text-center lg:text-left">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 flex items-center justify-center lg:justify-start gap-3">
+                        Vellum Limpeza
+                    </h2>
+                    <p class="text-gray-400 mb-8 max-w-md mx-auto lg:mx-0 text-sm md:text-base">
+                        Vellum Limpeza Residencial e Comercial, Pós obra, Eventos e Emergência em Goiânia e Brasília DF - Atendimento 24 horas.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8 flex flex-col items-center lg:items-start">
+                        <a href="https://wa.me/556191578359?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações." target="_blank" class="flex items-center gap-4 text-gray-300 hover:text-brand transition p-2">
+                            <div class="w-12 h-12 rounded-full bg-brand/20 flex items-center justify-center text-brand">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <!-- Atualizado número visível no footer -->
+                            <span class="font-bold text-lg">(61) 9157-8359</span>
+                        </a>
+                        <div class="flex items-center gap-4 text-gray-300 p-2">
+                            <div class="w-12 h-12 rounded-full bg-brand/20 flex items-center justify-center text-brand">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <span>Goiânia, Brasília e Entorno</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário Responsivo que Redireciona para o WhatsApp -->
+                <div class="bg-gray-800 p-6 md:p-8 rounded-2xl shadow-xl w-full">
+                    <h3 class="text-xl md:text-2xl font-bold mb-6 text-center md:text-left">Solicite um Orçamento Rápido</h3>
+                    
+                    <form id="whatsappForm" onsubmit="sendToWhatsApp(event)" class="space-y-4">
+                        <div>
+                            <input type="text" id="waName" placeholder="Qual o seu nome?" required class="w-full px-4 py-3 sm:py-4 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-brand text-white text-sm md:text-base placeholder-gray-400">
+                        </div>
+                        <div>
+                            <select id="waService" required class="w-full px-4 py-3 sm:py-4 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-brand text-white text-sm md:text-base">
+                                <option value="" disabled selected>Qual serviço você precisa?</option>
+                                <option value="Limpeza Pós-Obra">Limpeza Pós-Obra</option>
+                                <option value="Limpeza Residencial Pesada">Limpeza Residencial Pesada</option>
+                                <option value="Limpeza Comercial">Limpeza Comercial</option>
+                                <option value="Outro Serviço">Outro Serviço</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-brand text-white font-bold py-4 px-4 rounded-lg hover:bg-brand-light transition shadow-lg flex justify-center items-center gap-2 text-lg">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Enviar pelo WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-center text-xs md:text-sm text-gray-500">
+                <p>Copyright &copy; 2024 - Vellum Limpeza. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button Mobile Optimized -->
+    <a href="https://wa.me/556191578359?text=Olá!%20Estava%20navegando%20no%20site%20e%20preciso%20de%20ajuda." target="_blank" class="fixed bottom-4 right-4 md:bottom-6 md:right-6 bg-green-500 text-white p-4 md:p-5 rounded-full shadow-[0_4px_20px_rgba(34,197,94,0.6)] hover:bg-green-600 hover:scale-105 transition-all duration-300 z-50 flex items-center justify-center animate-bounce">
+        <i class="fa-brands fa-whatsapp text-3xl md:text-4xl"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Menu Mobile Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navegação SPA (Single Page Application) para múltiplas páginas no mesmo arquivo
+        function navigateTo(viewId, hash = null) {
+            // Oculta todas as views
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-home').classList.remove('block');
+            document.getElementById('view-sobre').classList.add('hidden');
+            document.getElementById('view-sobre').classList.remove('block');
+            
+            // Mostra a view desejada
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+            document.getElementById('view-' + viewId).classList.add('block');
+            
+            // Rola para o topo ou para a âncora selecionada
+            if (hash) {
+                setTimeout(() => {
+                    const el = document.getElementById(hash);
+                    if(el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Enviar formulário diretamente para o WhatsApp com mensagem formatada
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Evita o reload da página
+            
+            const name = document.getElementById('waName').value;
+            const service = document.getElementById('waService').value;
+            
+            // Cria o texto padrão da mensagem
+            const message = `Olá, me chamo *${name}*! Estava no site e gostaria de solicitar um orçamento para o serviço de: *${service}*.`;
+            
+            // NOVO: Número oficial da empresa atualizado
+            const phoneNumber = "556191578359";
+            
+            // Monta o link da API do WhatsApp
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Abre em uma nova aba / no aplicativo
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
